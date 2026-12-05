@@ -75,16 +75,16 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
       {/* Left: 28-Day Quiet Rhythm Grid */}
       <section
         aria-label="Four week rhythm"
-        className="lg:col-span-5 rounded-3xl bg-[#FFFFFF] dark:bg-[#1E2421] border border-[#DCE2DC] dark:border-[#2D3531] p-6 sm:p-8"
+        className="lg:col-span-5 rounded-3xl bg-surface border border-hairline shadow-rest p-6 sm:p-9"
       >
-        <h1 className="font-display text-2xl font-medium text-[#2A322E] dark:text-[#E3EAE5]">
+        <h1 className="font-display text-3xl font-medium text-ink leading-tight">
           {settings.wording.historyTitle}
         </h1>
-        <p className="mt-1.5 text-sm text-[#56625C] dark:text-[#9AA8A0] leading-relaxed">
+        <p className="mt-2.5 text-sm text-ink-soft leading-relaxed">
           {settings.wording.historySubtitle}
         </p>
 
-        <div className="mt-6 grid grid-cols-7 gap-2">
+        <div className="mt-7 grid grid-cols-7 gap-2">
           {recent28.map((key) => {
             const entry = entries[key];
             const isSelected = key === selectedDateKey;
@@ -98,66 +98,67 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                 type="button"
                 onClick={() => setSelectedDateKey(key)}
                 title={formatReadableDate(key)}
-                className={`aspect-square rounded-xl border flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#46685A] ${
+                aria-label={formatReadableDate(key)}
+                className={`aspect-square rounded-full border flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage ${
                   isSelected
-                    ? 'ring-2 ring-[#46685A] dark:ring-[#8FB3A2] ring-offset-1 ring-offset-white dark:ring-offset-[#1E2421]'
+                    ? 'ring-2 ring-sage ring-offset-2 ring-offset-surface'
                     : ''
                 } ${
                   hasBike
-                    ? 'bg-[#46685A] border-[#46685A] text-[#F4F6F4]'
+                    ? 'bg-sage border-sage text-sage-ink'
                     : isThumbsUp
-                      ? 'bg-[#EAEFEA] dark:bg-[#262E2A] border-[#CBD4CD] dark:border-[#343E39] text-[#56625C] dark:text-[#9AA8A0]'
+                      ? 'bg-sage-soft border-hairline text-ink-soft'
                       : hasCheckIn
-                        ? 'bg-[#576B7A]/15 dark:bg-[#576B7A]/30 border-[#576B7A]/40 text-[#3F515F] dark:text-[#C5D5E0]'
-                        : 'bg-[#F4F6F4] dark:bg-[#151917] border-[#EAEFEA] dark:border-[#2A322E] text-[#78847D]'
+                        ? 'bg-slate-soft border-slate/40 text-slate'
+                        : 'bg-sunken border-hairline-soft text-ink-faint'
                 }`}
               >
                 {hasBike ? (
-                  <Bike className="w-4 h-4" />
+                  <Bike className="w-3.5 h-3.5" />
                 ) : isThumbsUp ? (
-                  <ThumbsUp className="w-3.5 h-3.5" />
+                  <ThumbsUp className="w-3 h-3" />
                 ) : hasCheckIn ? (
-                  <Check className="w-3.5 h-3.5" />
+                  <Check className="w-3 h-3" />
                 ) : (
-                  <span className="text-[11px] tabular-nums">{key.slice(0, 2)}</span>
+                  <span className="text-[10px] tabular-nums">{key.slice(0, 2)}</span>
                 )}
               </button>
             );
           })}
         </div>
 
-        <div className="mt-5 pt-4 border-t border-[#EAEFEA] dark:border-[#2A322E] flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#56625C] dark:text-[#9AA8A0]">
+        <div className="mt-6 pt-5 border-t border-hairline-soft flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-soft">
           <span className="inline-flex items-center gap-1.5">
             <ThumbsUp className="w-3.5 h-3.5" />
             <span>{settings.wording.notInMoodButton}</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Check className="w-3.5 h-3.5 text-[#576B7A]" />
+            <Check className="w-3.5 h-3.5 text-slate" />
             <span>Check-in</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Bike className="w-3.5 h-3.5 text-[#46685A] dark:text-[#8FB3A2]" />
+            <Bike className="w-3.5 h-3.5 text-sage" />
             <span>Bicycle</span>
           </span>
         </div>
 
         {/* Selected day snapshot */}
-        <div className="mt-5 pt-5 border-t border-[#EAEFEA] dark:border-[#2A322E]">
-          <p className="text-xs text-[#56625C] dark:text-[#9AA8A0]">
+        <div className="mt-6 pt-5 border-t border-hairline-soft">
+          <p className="text-xs text-ink-soft">
             Selected · {formatReadableDate(selectedDateKey)}
           </p>
           {!selectedEntry ? (
-            <p className="mt-2 text-sm text-[#56625C] dark:text-[#9AA8A0]">
+            <p className="mt-2 text-sm text-ink-soft">
               Nothing logged for {selectedDateKey}.
             </p>
           ) : selectedEntry.notInMood ? (
-            <p className="mt-2 text-sm text-[#2A322E] dark:text-[#E3EAE5] flex items-center gap-2">
-              <ThumbsUp className="w-4 h-4 text-[#46685A] dark:text-[#8FB3A2]" />
+            <p className="mt-2 text-sm text-ink flex items-center gap-2">
+              <ThumbsUp className="w-4 h-4 text-sage" />
               <span>Not in the mood — took the day gently.</span>
             </p>
           ) : (
             <div className="mt-2 space-y-2">
-              <p className="text-sm font-medium text-[#2A322E] dark:text-[#E3EAE5]">
+              <p className="text-sm font-medium text-ink">
                 {[
                   selectedEntry.mood ? `Mood: ${getMoodLabel(selectedEntry.mood)}` : null,
                   selectedEntry.energy ? `Energy: ${getEnergyLabel(selectedEntry.energy)}` : null,
@@ -166,18 +167,18 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                   .join(' · ') || 'Quiet checkmarks logged'}
               </p>
               {selectedEntry.note?.trim() && (
-                <p className="text-sm text-[#56625C] dark:text-[#9AA8A0] italic">
+                <p className="text-sm text-ink-soft italic">
                   &ldquo;{selectedEntry.note.trim()}&rdquo;
                 </p>
               )}
               {selectedEntry.completedStepIds.length > 0 && (
-                <ul className="mt-2 space-y-1 text-sm text-[#56625C] dark:text-[#9AA8A0]">
+                <ul className="mt-2 space-y-1 text-sm text-ink-soft">
                   {selectedEntry.completedStepIds.map((id) => {
                     const step = stepMap.get(id);
                     if (!step) return null;
                     return (
                       <li key={id} className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#46685A] dark:text-[#8FB3A2] shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-sage shrink-0" />
                         <span>{step.title}</span>
                       </li>
                     );
@@ -192,17 +193,17 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
       {/* Right: Filterable Day-by-Day Feed */}
       <section
         aria-label="Journal and check-in log"
-        className="lg:col-span-7 rounded-3xl bg-[#FFFFFF] dark:bg-[#1E2421] border border-[#DCE2DC] dark:border-[#2D3531] p-6 sm:p-8"
+        className="lg:col-span-7 rounded-3xl bg-surface border border-hairline shadow-rest p-6 sm:p-9"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <h2 className="font-display text-xl font-medium text-[#2A322E] dark:text-[#E3EAE5]">
+          <h2 className="font-display text-2xl font-medium text-ink">
             Day-by-day entries
           </h2>
 
           <div
             role="tablist"
             aria-label="Filter history entries"
-            className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F4F6F4] dark:bg-[#151917] border border-[#EAEFEA] dark:border-[#2A322E] overflow-x-auto max-w-full"
+            className="inline-flex items-center gap-1 p-1 rounded-full bg-sunken border border-hairline-soft overflow-x-auto max-w-full"
           >
             {(
               [
@@ -218,10 +219,10 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                 role="tab"
                 aria-selected={filter === tab.id}
                 onClick={() => setFilter(tab.id)}
-                className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   filter === tab.id
-                    ? 'bg-[#FFFFFF] dark:bg-[#1E2421] text-[#2A322E] dark:text-[#E3EAE5] shadow-xs'
-                    : 'text-[#56625C] dark:text-[#9AA8A0] hover:text-[#2A322E] dark:hover:text-[#E3EAE5]'
+                    ? 'bg-surface text-ink shadow-rest'
+                    : 'text-ink-soft hover:text-ink'
                 }`}
               >
                 {tab.label}
@@ -231,13 +232,13 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
         </div>
 
         {sortedEntries.length === 0 ? (
-          <div className="mt-8 py-10 text-center border-t border-[#EAEFEA] dark:border-[#2A322E]">
-            <p className="text-sm text-[#56625C] dark:text-[#9AA8A0] max-w-sm mx-auto leading-relaxed">
+          <div className="mt-8 py-12 text-center border-t border-hairline-soft">
+            <p className="text-sm text-ink-soft max-w-sm mx-auto leading-relaxed">
               Your quiet log starts whenever you check in—thumbs-up days and movement checkmarks are kept side by side here.
             </p>
           </div>
         ) : (
-          <div className="mt-5 divide-y divide-[#EAEFEA] dark:divide-[#2A322E]">
+          <div className="mt-5 divide-y divide-hairline-soft">
             {sortedEntries.map((entry) => {
               const stepNames = entry.completedStepIds
                 .map((id) => stepMap.get(id)?.title)
@@ -246,10 +247,10 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
               return (
                 <article key={entry.date} className="py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="text-xs font-medium text-[#56625C] dark:text-[#9AA8A0] tabular-nums">
+                    <p className="text-xs font-medium text-ink-soft tabular-nums">
                       {formatReadableDate(entry.date)}
                     </p>
-                    <p className="text-xs text-[#56625C] dark:text-[#9AA8A0]">
+                    <p className="text-xs text-ink-soft">
                       {entry.notInMood
                         ? settings.wording.notInMoodButton
                         : [
@@ -262,19 +263,19 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                   </div>
 
                   {entry.notInMood ? (
-                    <p className="mt-2 text-sm text-[#2A322E] dark:text-[#E3EAE5] inline-flex items-center gap-2">
-                      <ThumbsUp className="w-4 h-4 text-[#46685A] dark:text-[#8FB3A2]" />
+                    <p className="mt-2 text-sm text-ink inline-flex items-center gap-2">
+                      <ThumbsUp className="w-4 h-4 text-sage" />
                       <span>Honored low capacity—no nudges.</span>
                     </p>
                   ) : (
                     <>
                       {entry.note?.trim() && (
-                        <p className="mt-2 text-sm text-[#2A322E] dark:text-[#E3EAE5] leading-relaxed">
+                        <p className="mt-2 text-sm text-ink leading-relaxed">
                           {entry.note.trim()}
                         </p>
                       )}
                       {stepNames.length > 0 && (
-                        <p className="mt-2 text-xs text-[#46685A] dark:text-[#8FB3A2]">
+                        <p className="mt-2 text-xs text-sage">
                           {stepNames.join(' · ')}
                         </p>
                       )}

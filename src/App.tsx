@@ -101,7 +101,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F4F6F4] dark:bg-[#151917] text-[#2A322E] dark:text-[#E3EAE5] transition-colors duration-200">
+    <div className="canvas-wash min-h-dvh flex flex-col bg-canvas text-ink">
       <SoftNotificationBanner
         notification={softBanner}
         appName={w.appName}
@@ -111,21 +111,27 @@ export default function App() {
       />
 
       {/* Top Navigation Bar — 3-Zone Contract */}
-      <header className="sticky top-0 z-30 h-12 md:h-16 bg-[#F4F6F4]/90 dark:bg-[#151917]/90 backdrop-blur-md border-b border-[#DCE2DC] dark:border-[#262E2A]">
-        <div className="max-w-5xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-30 bg-surface-veil backdrop-blur-md border-b border-hairline">
+        <div className="max-w-5xl mx-auto h-14 md:h-16 px-4 sm:px-6 flex items-center justify-between gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => setActiveTab('today')}
-            className="font-display text-lg font-medium tracking-tight text-[#2A322E] dark:text-[#E3EAE5] whitespace-nowrap shrink-0 text-left"
+            className="group flex items-center gap-2.5 min-h-[44px] whitespace-nowrap shrink-0 text-left"
           >
-            {w.appName || 'Stillwater'}
+            <span
+              aria-hidden="true"
+              className="w-2 h-2 rounded-full bg-sage/70 group-hover:bg-sage transition-colors"
+            />
+            <span className="font-display text-lg font-medium tracking-tight text-ink">
+              {w.appName || 'Stillwater'}
+            </span>
           </button>
 
           {/* Zone 2: 4 Clean Single-Line Nav Links (Desktop) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 text-sm font-medium"
+            className="hidden md:flex items-center gap-1 text-sm font-medium"
           >
             {NAV_ITEMS.map((item) => {
               const active = activeTab === item.id;
@@ -134,10 +140,10 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`min-h-[44px] px-1 inline-flex items-center border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[44px] px-3.5 rounded-full transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'border-[#46685A] dark:border-[#8FB3A2] text-[#2A322E] dark:text-[#E3EAE5]'
-                      : 'border-transparent text-[#56625C] dark:text-[#9AA8A0] hover:text-[#2A322E] dark:hover:text-[#E3EAE5]'
+                      ? 'bg-sage-soft text-ink'
+                      : 'text-ink-soft hover:text-ink hover:bg-sage-soft/50'
                   }`}
                 >
                   {item.label}
@@ -163,16 +169,16 @@ export default function App() {
                   ? 'Switch to evening theme'
                   : 'Switch to morning theme'
               }
-              className="inline-flex items-center gap-2 min-h-[40px] md:min-h-[44px] px-3.5 py-1.5 rounded-xl border border-[#DCE2DC] dark:border-[#2D3531] bg-[#FFFFFF]/80 dark:bg-[#1E2421] text-xs font-medium text-[#2A322E] dark:text-[#E3EAE5] hover:bg-[#EAEFEA] dark:hover:bg-[#262E2A] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-1.5 rounded-full border border-hairline bg-surface/80 text-xs font-medium text-ink hover:bg-sage-soft transition-colors whitespace-nowrap shrink-0"
             >
               {state.settings.theme === 'light' ? (
                 <>
-                  <Moon className="w-3.5 h-3.5 text-[#576B7A]" />
+                  <Moon className="w-3.5 h-3.5 text-slate" />
                   <span>Evening</span>
                 </>
               ) : (
                 <>
-                  <Sun className="w-3.5 h-3.5 text-[#8FB3A2]" />
+                  <Sun className="w-3.5 h-3.5 text-sage" />
                   <span>Morning</span>
                 </>
               )}
@@ -182,8 +188,11 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-24 md:pb-12">
-        <div className="sm:hidden mb-3">
+      <main
+        key={activeTab}
+        className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-32 md:pb-16 animate-fade-rise"
+      >
+        <div className="sm:hidden mb-4">
           <OfflineIndicator />
         </div>
 
@@ -251,33 +260,36 @@ export default function App() {
         )}
       </main>
 
-      {/* Mobile Bottom Thumb-Zone Tab Bar (Hidden on md+) */}
+      {/* Mobile Floating Thumb-Zone Tab Bar (Hidden on md+) */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF]/92 dark:bg-[#1E2421]/92 backdrop-blur-md border-t border-[#DCE2DC] dark:border-[#2D3531] pb-safe"
+        className="md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md"
       >
-        <div className="grid grid-cols-4 h-14 items-center">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveTab(item.id)}
-                className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 transition-colors ${
-                  active
-                    ? 'text-[#46685A] dark:text-[#8FB3A2]'
-                    : 'text-[#56625C] dark:text-[#9AA8A0]'
-                }`}
-              >
-                <Icon className="w-5 h-5" strokeWidth={active ? 2.1 : 1.75} />
-                <span className="text-[11px] font-medium tracking-tight whitespace-nowrap">
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
+        <div className="rounded-[1.75rem] bg-surface-veil backdrop-blur-md border border-hairline shadow-lift pb-safe">
+          <div className="grid grid-cols-4 px-2 py-1.5">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-2xl transition-colors ${
+                    active
+                      ? 'bg-sage-soft text-sage'
+                      : 'text-ink-soft hover:text-ink'
+                  }`}
+                >
+                  <Icon className="w-5 h-5" strokeWidth={active ? 2.1 : 1.75} />
+                  <span className="text-[11px] font-medium tracking-tight whitespace-nowrap">
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </nav>
     </div>

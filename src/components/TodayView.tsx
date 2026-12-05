@@ -68,28 +68,28 @@ export const TodayView: React.FC<TodayViewProps> = ({
   // Strict Thumbs-Up Boundary: No nudges, no task list, just a quiet acknowledgment
   if (isNotInMood) {
     return (
-      <section aria-label="Quiet acknowledgment" className="py-6 sm:py-12">
-        <div className="max-w-lg mx-auto rounded-3xl bg-[#FFFFFF] dark:bg-[#1E2421] border border-[#DCE2DC] dark:border-[#2D3531] p-8 sm:p-10 text-center">
-          <p className="text-xs text-[#56625C] dark:text-[#9AA8A0]">
+      <section aria-label="Quiet acknowledgment" className="py-6 sm:py-12 animate-fade-rise">
+        <div className="max-w-lg mx-auto rounded-3xl bg-surface border border-hairline shadow-rest p-8 sm:p-12 text-center">
+          <p className="text-xs text-ink-soft">
             {formatReadableDate(todayKey)}
           </p>
 
-          <div className="mt-8 mb-6 mx-auto w-16 h-16 rounded-2xl bg-[#EAEFEA] dark:bg-[#262E2A] flex items-center justify-center text-[#46685A] dark:text-[#8FB3A2]">
+          <div className="mt-9 mb-7 mx-auto w-16 h-16 rounded-full bg-sage-soft flex items-center justify-center text-sage">
             <ThumbsUp className="w-7 h-7" strokeWidth={1.75} />
           </div>
 
-          <h1 className="font-display text-2xl sm:text-3xl font-medium text-[#2A322E] dark:text-[#E3EAE5]">
+          <h1 className="font-display text-3xl sm:text-4xl font-medium text-ink leading-tight">
             {w.thumbsUpTitle}
           </h1>
-          <p className="mt-3 text-base text-[#56625C] dark:text-[#9AA8A0] leading-relaxed">
+          <p className="mt-4 text-base text-ink-soft leading-relaxed">
             {w.thumbsUpBody}
           </p>
 
-          <div className="mt-8 pt-6 border-t border-[#EAEFEA] dark:border-[#2A322E]">
+          <div className="mt-9 pt-7 border-t border-hairline-soft">
             <button
               type="button"
               onClick={() => onNotInMood(false)}
-              className="min-h-[44px] px-4 py-2 rounded-xl text-sm text-[#56625C] dark:text-[#9AA8A0] hover:text-[#2A322E] dark:hover:text-[#E3EAE5] hover:bg-[#F4F6F4] dark:hover:bg-[#262E2A] transition-colors"
+              className="min-h-[44px] px-5 py-2 rounded-full text-sm text-ink-soft hover:text-ink hover:bg-sunken transition-colors"
             >
               {w.reopenCheckInButton}
             </button>
@@ -104,47 +104,47 @@ export const TodayView: React.FC<TodayViewProps> = ({
       {/* Left Column: Morning Greeting, Thumbs-Up Boundary & Mood/Energy Check-In */}
       <section
         aria-label="Daily check-in"
-        className="lg:col-span-6 rounded-3xl bg-[#FFFFFF] dark:bg-[#1E2421] border border-[#DCE2DC] dark:border-[#2D3531] p-6 sm:p-8"
+        className="lg:col-span-6 rounded-3xl bg-surface border border-hairline shadow-rest p-6 sm:p-9"
       >
-        <p className="text-xs text-[#56625C] dark:text-[#9AA8A0]">
+        <p className="text-xs text-ink-soft">
           <span>{formatReadableDate(todayKey)}</span>
           <span aria-hidden="true"> · </span>
           <span>{greeting.windowLabel}</span>
         </p>
 
-        <h1 className="mt-3 font-display text-2xl sm:text-3xl font-medium text-[#2A322E] dark:text-[#E3EAE5] leading-snug">
+        <h1 className="mt-4 font-display text-3xl sm:text-4xl font-medium text-ink leading-tight">
           {greeting.title}
         </h1>
-        <p className="mt-2.5 text-sm sm:text-base text-[#56625C] dark:text-[#9AA8A0] leading-relaxed">
+        <p className="mt-3 text-sm sm:text-base text-ink-soft leading-relaxed">
           {greeting.subtitle}
         </p>
 
         {/* Boundary action always reachable right at the top */}
-        <div className="mt-5">
+        <div className="mt-6">
           <button
             type="button"
             onClick={() => onNotInMood(true)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-5 py-2.5 rounded-xl border border-[#DCE2DC] dark:border-[#2D3531] bg-[#F4F6F4] dark:bg-[#151917] text-[#2A322E] dark:text-[#E3EAE5] text-sm font-medium hover:bg-[#EAEFEA] dark:hover:bg-[#262E2A] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#46685A]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-5 py-2.5 rounded-full border border-hairline bg-sunken text-ink text-sm font-medium hover:bg-sage-soft transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
           >
-            <ThumbsUp className="w-4 h-4 text-[#46685A] dark:text-[#8FB3A2] shrink-0" />
+            <ThumbsUp className="w-4 h-4 text-sage shrink-0" />
             <span>{w.notInMoodButton}</span>
           </button>
         </div>
 
-        <div className="mt-7 pt-7 border-t border-[#EAEFEA] dark:border-[#2A322E] space-y-6">
+        <div className="mt-8 pt-8 border-t border-hairline-soft space-y-7">
           {/* Mood Selection */}
           <div>
             <div className="flex items-baseline justify-between gap-2">
-              <h2 className="text-sm font-medium text-[#2A322E] dark:text-[#E3EAE5] font-sans">
+              <h2 className="text-sm font-medium text-ink font-sans">
                 Mood
               </h2>
               {entry?.mood && (
-                <span className="text-xs text-[#56625C] dark:text-[#9AA8A0]">
+                <span className="text-xs text-ink-soft">
                   {MOOD_OPTIONS.find((m) => m.value === entry.mood)?.hint}
                 </span>
               )}
             </div>
-            <div className="mt-2.5 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {MOOD_OPTIONS.map((option) => {
                 const active = entry?.mood === option.value;
                 return (
@@ -153,10 +153,10 @@ export const TodayView: React.FC<TodayViewProps> = ({
                     type="button"
                     aria-pressed={active}
                     onClick={() => onSelectMood(option.value)}
-                    className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#46685A] ${
+                    className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage ${
                       active
-                        ? 'bg-[#46685A] text-[#F4F6F4]'
-                        : 'bg-[#F4F6F4] dark:bg-[#151917] text-[#2A322E] dark:text-[#E3EAE5] border border-[#DCE2DC] dark:border-[#2D3531] hover:bg-[#EAEFEA] dark:hover:bg-[#262E2A]'
+                        ? 'bg-sage text-sage-ink shadow-rest'
+                        : 'bg-sunken text-ink border border-hairline hover:bg-sage-soft'
                     }`}
                   >
                     {settings.moodLabels[option.value] || option.label}
@@ -169,16 +169,16 @@ export const TodayView: React.FC<TodayViewProps> = ({
           {/* Energy Selection */}
           <div>
             <div className="flex items-baseline justify-between gap-2">
-              <h2 className="text-sm font-medium text-[#2A322E] dark:text-[#E3EAE5] font-sans">
+              <h2 className="text-sm font-medium text-ink font-sans">
                 Energy
               </h2>
               {entry?.energy && (
-                <span className="text-xs text-[#56625C] dark:text-[#9AA8A0]">
+                <span className="text-xs text-ink-soft">
                   {ENERGY_OPTIONS.find((e) => e.value === entry.energy)?.hint}
                 </span>
               )}
             </div>
-            <div className="mt-2.5 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {ENERGY_OPTIONS.map((option) => {
                 const active = entry?.energy === option.value;
                 return (
@@ -187,10 +187,10 @@ export const TodayView: React.FC<TodayViewProps> = ({
                     type="button"
                     aria-pressed={active}
                     onClick={() => onSelectEnergy(option.value)}
-                    className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#576B7A] ${
+                    className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate ${
                       active
-                        ? 'bg-[#576B7A] text-[#F4F6F4]'
-                        : 'bg-[#F4F6F4] dark:bg-[#151917] text-[#2A322E] dark:text-[#E3EAE5] border border-[#DCE2DC] dark:border-[#2D3531] hover:bg-[#EAEFEA] dark:hover:bg-[#262E2A]'
+                        ? 'bg-slate text-sage-ink shadow-rest'
+                        : 'bg-sunken text-ink border border-hairline hover:bg-slate-soft'
                     }`}
                   >
                     {settings.energyLabels[option.value] || option.label}
@@ -204,9 +204,9 @@ export const TodayView: React.FC<TodayViewProps> = ({
           <div>
             <label
               htmlFor="today-quiet-note"
-              className="block text-sm font-medium text-[#2A322E] dark:text-[#E3EAE5]"
+              className="block text-sm font-medium text-ink"
             >
-              Quiet note <span className="font-normal text-[#56625C] dark:text-[#9AA8A0]">· optional</span>
+              Quiet note <span className="font-normal text-ink-soft">· optional</span>
             </label>
             <textarea
               id="today-quiet-note"
@@ -214,7 +214,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
               value={entry?.note ?? ''}
               onChange={(e) => onNoteChange(e.target.value)}
               placeholder="A sentence if you want to leave a thought here..."
-              className="mt-2 w-full rounded-xl bg-[#F4F6F4] dark:bg-[#151917] border border-[#DCE2DC] dark:border-[#2D3531] px-3.5 py-2.5 text-sm text-[#2A322E] dark:text-[#E3EAE5] placeholder:text-[#78847D] dark:placeholder:text-[#75837B] focus:outline-none focus:border-[#46685A] dark:focus:border-[#8FB3A2] resize-none"
+              className="mt-2.5 w-full rounded-2xl bg-sunken border border-hairline px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-sage resize-none"
             />
           </div>
         </div>
@@ -225,33 +225,33 @@ export const TodayView: React.FC<TodayViewProps> = ({
         aria-label="Gentle invitations"
         className="lg:col-span-6 space-y-6"
       >
-        <div className="rounded-3xl bg-[#FFFFFF] dark:bg-[#1E2421] border border-[#DCE2DC] dark:border-[#2D3531] p-6 sm:p-8">
+        <div className="rounded-3xl bg-surface border border-hairline shadow-rest p-6 sm:p-9">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <h2 className="font-display text-xl font-medium text-[#2A322E] dark:text-[#E3EAE5]">
+              <h2 className="font-display text-2xl font-medium text-ink">
                 {w.invitationsTitle}
               </h2>
-              <p className="mt-1 text-sm text-[#56625C] dark:text-[#9AA8A0]">
+              <p className="mt-1.5 text-sm text-ink-soft">
                 {w.invitationsSubtitle}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowAllSteps((prev) => !prev)}
-              className="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-medium text-[#46685A] dark:text-[#8FB3A2] hover:bg-[#EAEFEA] dark:hover:bg-[#262E2A] transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-medium text-sage hover:bg-sage-soft transition-colors whitespace-nowrap shrink-0"
             >
               {showAllSteps ? 'Show fewer' : 'See all routines'}
             </button>
           </div>
 
           {!hasCheckedIn && !showAllSteps ? (
-            <div className="mt-6 pt-6 border-t border-[#EAEFEA] dark:border-[#2A322E]">
-              <p className="text-sm text-[#56625C] dark:text-[#9AA8A0] leading-relaxed">
-                Tap how your mood or energy feels whenever you&apos;re ready, and I&apos;ll match a couple of light ideas to your day—like a glass of water or a short walk around the block.
+            <div className="mt-7 pt-7 border-t border-hairline-soft">
+              <p className="text-sm text-ink-soft leading-relaxed">
+                Tap how your mood or energy feels whenever you&apos;re ready, and I&apos;ll match a couple of light ideas to your day&mdash;like a glass of water or a short walk around the block.
               </p>
             </div>
           ) : (
-            <div className="mt-5 divide-y divide-[#EAEFEA] dark:divide-[#2A322E]">
+            <div className="mt-5 divide-y divide-hairline-soft">
               {invitations.map((step) => {
                 const anchor = anchorMap.get(step.anchorId);
                 const checked = completedSet.has(step.id);
@@ -261,20 +261,22 @@ export const TodayView: React.FC<TodayViewProps> = ({
                     type="button"
                     onClick={() => onToggleStep(step.id)}
                     aria-pressed={checked}
-                    className="w-full min-h-[64px] py-4 flex items-start gap-4 text-left group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#46685A] rounded-xl"
+                    className="w-full min-h-[68px] py-4 flex items-start gap-4 text-left group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage rounded-2xl"
                   >
                     <span
                       aria-hidden="true"
-                      className={`mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                      className={`mt-0.5 w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                         checked
-                          ? 'bg-[#46685A] border-[#46685A] text-[#F4F6F4]'
-                          : 'bg-[#F4F6F4] dark:bg-[#151917] border-[#CBD4CD] dark:border-[#39443E] group-hover:border-[#46685A]'
+                          ? 'bg-sage border-sage text-sage-ink'
+                          : 'bg-sunken border-hairline group-hover:border-sage'
                       }`}
                     >
-                      {checked && <Check className="w-4 h-4" strokeWidth={2.25} />}
+                      {checked && (
+                        <Check className="w-4 h-4 animate-check-pop" strokeWidth={2.25} />
+                      )}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs text-[#56625C] dark:text-[#9AA8A0]">
+                      <p className="text-xs text-ink-soft">
                         <span>{anchor?.title ?? 'Anytime'}</span>
                         {step.category === 'bicycle' && (
                           <>
@@ -286,13 +288,13 @@ export const TodayView: React.FC<TodayViewProps> = ({
                       <p
                         className={`mt-0.5 text-sm sm:text-base font-medium transition-colors ${
                           checked
-                            ? 'text-[#46685A] dark:text-[#8FB3A2]'
-                            : 'text-[#2A322E] dark:text-[#E3EAE5]'
+                            ? 'text-sage line-through decoration-sage/40'
+                            : 'text-ink'
                         }`}
                       >
                         {step.title}
                       </p>
-                      <p className="mt-0.5 text-sm text-[#56625C] dark:text-[#9AA8A0]">
+                      <p className="mt-0.5 text-sm text-ink-soft">
                         {step.subtext}
                       </p>
                     </div>
@@ -302,14 +304,14 @@ export const TodayView: React.FC<TodayViewProps> = ({
             </div>
           )}
 
-          <div className="mt-5 pt-4 border-t border-[#EAEFEA] dark:border-[#2A322E] flex items-center justify-between gap-4">
-            <span className="text-xs text-[#56625C] dark:text-[#9AA8A0]">
+          <div className="mt-6 pt-5 border-t border-hairline-soft flex items-center justify-between gap-4">
+            <span className="text-xs text-ink-soft">
               Want to look at your cycling steps?
             </span>
             <button
               type="button"
               onClick={onOpenBicycle}
-              className="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-medium text-[#46685A] dark:text-[#8FB3A2] hover:bg-[#EAEFEA] dark:hover:bg-[#262E2A] transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-medium text-sage hover:bg-sage-soft transition-colors whitespace-nowrap shrink-0"
             >
               Open Bicycle Corner
             </button>
@@ -318,12 +320,12 @@ export const TodayView: React.FC<TodayViewProps> = ({
 
         {/* Non-intrusive iPhone / Device Install card when not installed */}
         {!isInstalled && !settings.installBannerDismissed && (
-          <div className="rounded-2xl bg-[#EAEFEA]/70 dark:bg-[#1E2421] border border-[#DCE2DC] dark:border-[#2D3531] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="animate-fade-in rounded-3xl bg-sage-soft/60 border border-hairline p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-sm font-medium text-[#2A322E] dark:text-[#E3EAE5]">
+              <p className="text-sm font-medium text-ink">
                 Keep this on your iPhone Home Screen
               </p>
-              <p className="mt-0.5 text-xs text-[#56625C] dark:text-[#9AA8A0]">
+              <p className="mt-0.5 text-xs text-ink-soft">
                 Works offline with private on-device storage.
               </p>
             </div>
@@ -333,7 +335,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
                 type="button"
                 onClick={onDismissInstallBanner}
                 aria-label="Hide install prompt"
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#56625C] dark:text-[#9AA8A0] hover:bg-[#DCE2DC]/60 dark:hover:bg-[#262E2A] transition-colors"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full text-ink-soft hover:bg-canvas transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
