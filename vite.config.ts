@@ -19,8 +19,8 @@ export default defineConfig(() => {
           short_name: 'Stillwater',
           description:
             'A calm, low-demand daily companion for gentle morning check-ins, mood and energy awareness, and pressure-free bicycle checkmarks.',
-          theme_color: '#F4F6F4',
-          background_color: '#F4F6F4',
+          theme_color: '#F5F7F4',
+          background_color: '#F5F7F4',
           display: 'standalone',
           start_url: '/',
           scope: '/',

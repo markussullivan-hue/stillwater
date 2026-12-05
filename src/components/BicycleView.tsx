@@ -60,30 +60,31 @@ export const BicycleView: React.FC<BicycleViewProps> = ({
       {/* Left: Gentle Cycling Ladder */}
       <section
         aria-label="Bicycle corner steps"
-        className="lg:col-span-7 rounded-3xl bg-[#FFFFFF] dark:bg-[#1E2421] border border-[#DCE2DC] dark:border-[#2D3531] p-6 sm:p-8"
+        className="lg:col-span-7 rounded-3xl bg-surface border border-hairline shadow-rest p-6 sm:p-9"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs text-[#56625C] dark:text-[#9AA8A0]">
+            <p className="text-xs text-ink-soft">
               <span>Bicycle corner</span>
               <span aria-hidden="true"> · </span>
               <span>{todayKey}</span>
             </p>
-            <h1 className="mt-2 font-display text-2xl sm:text-3xl font-medium text-[#2A322E] dark:text-[#E3EAE5]">
+            <h1 className="mt-3 font-display text-3xl sm:text-4xl font-medium text-ink leading-tight">
               {wording.bicycleTitle}
             </h1>
-            <p className="mt-2 text-sm sm:text-base text-[#56625C] dark:text-[#9AA8A0] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-ink-soft leading-relaxed">
               {wording.bicycleSubtitle}
             </p>
           </div>
-          <div className="hidden sm:flex w-11 h-11 rounded-2xl bg-[#EAEFEA] dark:bg-[#262E2A] items-center justify-center text-[#46685A] dark:text-[#8FB3A2] shrink-0">
+          <div className="hidden sm:flex w-12 h-12 rounded-full bg-sage-soft items-center justify-center text-sage shrink-0">
             <Bike className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="mt-6 divide-y divide-[#EAEFEA] dark:divide-[#2A322E]">
+        <ol className="mt-7 relative">
           {bikeSteps.map((step, index) => {
             const checked = todayCompleted.has(step.id);
+            const isLast = index === bikeSteps.length - 1;
             const floorLabel =
               step.energyFloor === 'any'
                 ? 'Low-capacity friendly'
@@ -92,55 +93,64 @@ export const BicycleView: React.FC<BicycleViewProps> = ({
                   : 'Steady energy';
 
             return (
-              <button
-                key={step.id}
-                type="button"
-                onClick={() => onToggleStep(step.id)}
-                aria-pressed={checked}
-                className="w-full min-h-[68px] py-4 flex items-start gap-4 text-left group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#46685A] rounded-xl"
-              >
-                <span
-                  aria-hidden="true"
-                  className={`mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
-                    checked
-                      ? 'bg-[#46685A] border-[#46685A] text-[#F4F6F4]'
-                      : 'bg-[#F4F6F4] dark:bg-[#151917] border-[#CBD4CD] dark:border-[#39443E] group-hover:border-[#46685A]'
-                  }`}
+              <li key={step.id} className="relative flex gap-4">
+                {!isLast && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[13px] top-10 bottom-0 w-px bg-hairline"
+                  />
+                )}
+                <button
+                  type="button"
+                  onClick={() => onToggleStep(step.id)}
+                  aria-pressed={checked}
+                  className="relative z-10 flex-1 min-h-[72px] py-4 flex items-start gap-4 text-left group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage rounded-2xl"
                 >
-                  {checked && <Check className="w-4 h-4" strokeWidth={2.25} />}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs text-[#56625C] dark:text-[#9AA8A0]">
-                    <span className="tabular-nums">Step 0{index + 1}</span>
-                    <span aria-hidden="true"> · </span>
-                    <span>{floorLabel}</span>
-                  </p>
-                  <p
-                    className={`mt-0.5 text-base font-medium transition-colors ${
+                  <span
+                    aria-hidden="true"
+                    className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                       checked
-                        ? 'text-[#46685A] dark:text-[#8FB3A2]'
-                        : 'text-[#2A322E] dark:text-[#E3EAE5]'
+                        ? 'bg-sage border-sage text-sage-ink'
+                        : 'bg-surface border-hairline group-hover:border-sage'
                     }`}
                   >
-                    {step.title}
-                  </p>
-                  <p className="mt-0.5 text-sm text-[#56625C] dark:text-[#9AA8A0]">
-                    {step.subtext}
-                  </p>
-                </div>
-              </button>
+                    {checked ? (
+                      <Check className="w-4 h-4 animate-check-pop" strokeWidth={2.25} />
+                    ) : (
+                      <span className="text-[10px] font-medium text-ink-faint tabular-nums">
+                        {index + 1}
+                      </span>
+                    )}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-ink-soft">{floorLabel}</p>
+                    <p
+                      className={`mt-0.5 text-base font-medium transition-colors ${
+                        checked
+                          ? 'text-sage line-through decoration-sage/40'
+                          : 'text-ink'
+                      }`}
+                    >
+                      {step.title}
+                    </p>
+                    <p className="mt-0.5 text-sm text-ink-soft">
+                      {step.subtext}
+                    </p>
+                  </div>
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ol>
 
-        <div className="mt-6 pt-5 border-t border-[#EAEFEA] dark:border-[#2A322E]">
+        <div className="mt-6 pt-6 border-t border-hairline-soft">
           {!showAddForm ? (
             <button
               type="button"
               onClick={() => setShowAddForm(true)}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border border-[#DCE2DC] dark:border-[#2D3531] text-sm font-medium text-[#2A322E] dark:text-[#E3EAE5] hover:bg-[#F4F6F4] dark:hover:bg-[#262E2A] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-full border border-hairline text-sm font-medium text-ink hover:bg-sage-soft transition-colors"
             >
-              <Plus className="w-4 h-4 text-[#46685A] dark:text-[#8FB3A2]" />
+              <Plus className="w-4 h-4 text-sage" />
               <span>Add a small bike step</span>
             </button>
           ) : (
@@ -148,7 +158,7 @@ export const BicycleView: React.FC<BicycleViewProps> = ({
               <div>
                 <label
                   htmlFor="bike-step-title"
-                  className="block text-xs font-medium text-[#56625C] dark:text-[#9AA8A0]"
+                  className="block text-xs font-medium text-ink-soft"
                 >
                   Gentle step
                 </label>
@@ -158,13 +168,13 @@ export const BicycleView: React.FC<BicycleViewProps> = ({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g., Put my helmet by the front door"
-                  className="mt-1.5 w-full min-h-[44px] rounded-xl bg-[#F4F6F4] dark:bg-[#151917] border border-[#DCE2DC] dark:border-[#2D3531] px-3.5 text-sm text-[#2A322E] dark:text-[#E3EAE5] focus:outline-none focus:border-[#46685A]"
+                  className="mt-1.5 w-full min-h-[44px] rounded-2xl bg-sunken border border-hairline px-4 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-sage"
                 />
               </div>
               <div>
                 <label
                   htmlFor="bike-step-subtext"
-                  className="block text-xs font-medium text-[#56625C] dark:text-[#9AA8A0]"
+                  className="block text-xs font-medium text-ink-soft"
                 >
                   Kind reminder (optional)
                 </label>
@@ -174,11 +184,11 @@ export const BicycleView: React.FC<BicycleViewProps> = ({
                   value={subtext}
                   onChange={(e) => setSubtext(e.target.value)}
                   placeholder="e.g., Just making tomorrow easier"
-                  className="mt-1.5 w-full min-h-[44px] rounded-xl bg-[#F4F6F4] dark:bg-[#151917] border border-[#DCE2DC] dark:border-[#2D3531] px-3.5 text-sm text-[#2A322E] dark:text-[#E3EAE5] focus:outline-none focus:border-[#46685A]"
+                  className="mt-1.5 w-full min-h-[44px] rounded-2xl bg-sunken border border-hairline px-4 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-sage"
                 />
               </div>
               <div>
-                <span className="block text-xs font-medium text-[#56625C] dark:text-[#9AA8A0]">
+                <span className="block text-xs font-medium text-ink-soft">
                   When does this feel right?
                 </span>
                 <div className="mt-1.5 flex flex-wrap gap-2">
@@ -193,10 +203,10 @@ export const BicycleView: React.FC<BicycleViewProps> = ({
                       key={opt.value}
                       type="button"
                       onClick={() => setEnergyFloor(opt.value)}
-                      className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium transition-colors ${
+                      className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-medium transition-colors ${
                         energyFloor === opt.value
-                          ? 'bg-[#46685A] text-[#F4F6F4]'
-                          : 'bg-[#F4F6F4] dark:bg-[#151917] text-[#2A322E] dark:text-[#E3EAE5] border border-[#DCE2DC] dark:border-[#2D3531]'
+                          ? 'bg-sage text-sage-ink'
+                          : 'bg-sunken text-ink border border-hairline hover:bg-sage-soft'
                       }`}
                     >
                       {opt.label}
@@ -207,14 +217,14 @@ export const BicycleView: React.FC<BicycleViewProps> = ({
               <div className="flex items-center gap-3">
                 <button
                   type="submit"
-                  className="min-h-[44px] px-5 py-2 rounded-xl bg-[#46685A] text-[#F4F6F4] text-sm font-medium hover:bg-[#3A574B] transition-colors"
+                  className="min-h-[44px] px-5 py-2 rounded-full bg-sage text-sage-ink text-sm font-medium hover:bg-sage-strong transition-colors"
                 >
                   Save step
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowAddForm(false)}
-                  className="min-h-[44px] px-4 py-2 rounded-xl text-sm text-[#56625C] dark:text-[#9AA8A0] hover:bg-[#F4F6F4] dark:hover:bg-[#262E2A] transition-colors"
+                  className="min-h-[44px] px-4 py-2 rounded-full text-sm text-ink-soft hover:bg-sunken transition-colors"
                 >
                   Cancel
                 </button>
@@ -227,17 +237,17 @@ export const BicycleView: React.FC<BicycleViewProps> = ({
       {/* Right: Quiet 4-Week Presence Lattice (No Numbers / No Streaks) */}
       <section
         aria-label="Recent bicycle presence"
-        className="lg:col-span-5 rounded-3xl bg-[#FFFFFF] dark:bg-[#1E2421] border border-[#DCE2DC] dark:border-[#2D3531] p-6 sm:p-8"
+        className="lg:col-span-5 rounded-3xl bg-surface border border-hairline shadow-rest p-6 sm:p-9"
       >
-        <h2 className="font-display text-xl font-medium text-[#2A322E] dark:text-[#E3EAE5]">
+        <h2 className="font-display text-2xl font-medium text-ink">
           Quiet presence
         </h2>
-        <p className="mt-1.5 text-sm text-[#56625C] dark:text-[#9AA8A0] leading-relaxed">
-          Days you connected with your bike in any small way over the last four weeks. Empty spaces are simply rest—never missed streaks.
+        <p className="mt-2 text-sm text-ink-soft leading-relaxed">
+          Days you connected with your bike in any small way over the last four weeks. Empty spaces are simply rest&mdash;never missed streaks.
         </p>
 
         <div
-          className="mt-6 grid grid-cols-7 gap-2.5"
+          className="mt-7 grid grid-cols-7 gap-2.5"
           role="list"
           aria-label="Last 28 days bicycle checkmarks"
         >
@@ -253,16 +263,16 @@ export const BicycleView: React.FC<BicycleViewProps> = ({
                 key={dateKey}
                 role="listitem"
                 title={`${formatReadableDate(dateKey)}${didBikeStep ? ' · Bicycle checkmark' : ''}`}
-                className={`aspect-square rounded-xl flex items-center justify-center border transition-colors ${
+                className={`aspect-square rounded-full flex items-center justify-center border transition-colors ${
                   didBikeStep
-                    ? 'bg-[#46685A] border-[#46685A] text-[#F4F6F4]'
+                    ? 'bg-sage border-sage text-sage-ink shadow-rest'
                     : isToday
-                      ? 'bg-[#F4F6F4] dark:bg-[#151917] border-[#46685A]/60 dark:border-[#8FB3A2]/60'
-                      : 'bg-[#F4F6F4] dark:bg-[#151917] border-[#EAEFEA] dark:border-[#2A322E]'
+                      ? 'bg-sunken border-sage/60'
+                      : 'bg-sunken border-hairline-soft'
                 }`}
               >
                 {didBikeStep ? (
-                  <Check className="w-4 h-4" strokeWidth={2.25} />
+                  <Check className="w-3.5 h-3.5" strokeWidth={2.25} />
                 ) : (
                   <span className="sr-only">{dateKey}</span>
                 )}
@@ -271,14 +281,14 @@ export const BicycleView: React.FC<BicycleViewProps> = ({
           })}
         </div>
 
-        <div className="mt-6 pt-5 border-t border-[#EAEFEA] dark:border-[#2A322E] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#56625C] dark:text-[#9AA8A0]">
+        <div className="mt-7 pt-5 border-t border-hairline-soft flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-soft">
           <span className="inline-flex items-center gap-2">
-            <span className="w-3.5 h-3.5 rounded bg-[#46685A] inline-block" aria-hidden="true" />
+            <span className="w-3.5 h-3.5 rounded-full bg-sage inline-block" aria-hidden="true" />
             <span>Bike checkmark</span>
           </span>
           <span className="inline-flex items-center gap-2">
             <span
-              className="w-3.5 h-3.5 rounded bg-[#F4F6F4] dark:bg-[#151917] border border-[#DCE2DC] dark:border-[#2D3531] inline-block"
+              className="w-3.5 h-3.5 rounded-full bg-sunken border border-hairline inline-block"
               aria-hidden="true"
             />
             <span>Rest or other day</span>

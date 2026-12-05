@@ -73,7 +73,7 @@ export function useCompanionStore() {
     document.documentElement.classList.toggle('dark', isDark);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#151917' : '#F4F6F4');
+      metaTheme.setAttribute('content', isDark ? '#131815' : '#F5F7F4');
     }
   }, [state.settings.theme]);
 
