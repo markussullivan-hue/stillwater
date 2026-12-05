@@ -1,0 +1,6 @@
+{
+  "summary": "Updated implementation plan for Stillwater to format and store all dates in DD-MM-YYYY format across daily check-ins, history, and exports.",
+  "updatedAt": "2026-11-25T13:07:15.381978476Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

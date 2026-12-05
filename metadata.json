@@ -1,0 +1,8 @@
+{
+  "name": "Stillwater",
+  "description": "A calm, low-demand daily companion for gentle morning check-ins, mood and energy awareness, routine-anchored habits, and pressure-free bicycle checkmarks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
